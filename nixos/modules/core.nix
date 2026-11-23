@@ -5,6 +5,7 @@
   boot.lanzaboote = {
     enable = true;
     pkiBundle = "/var/lib/sbctl";
+    configurationLimit = 50;
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -28,6 +29,16 @@
     "LC_TELEPHONE"
     "LC_TIME"
   ] (_: "en_GB.UTF-8");
+
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+    useRoutingFeatures = "client";
+    extraSetFlags = [ "--operator=vahin" ];
+  };
+
+  services.resolved.enable = true;
+  networking.networkmanager.unmanaged = [ "tailscale0" ];
 
   services.xserver.xkb.layout = "gb";
   console.keyMap = "uk";

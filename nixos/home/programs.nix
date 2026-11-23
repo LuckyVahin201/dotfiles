@@ -17,12 +17,30 @@
   programs.jq.enable = true;
   programs.ripgrep.enable = true;
   programs.prismlauncher.enable = true;
-  programs.btop.enable = true;
+  programs.mpv.enable = true;
+  programs.btop = {
+    enable = true;
+    package = pkgs.btop.override { cudaSupport = true; };
+    settings.shown_boxes = "cpu mem net proc gpu0 gpu1";
+  };
   programs.yazi.enable = true;
 
   xdg.configFile."hypr/hyprlock.conf".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/hypr/hyprlock.conf";
   xdg.configFile."niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/niri/config.kdl";
   xdg.configFile."dms/settings.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dms/settings.json";
+
+  systemd.user.services.dms-wallpaper = {
+    Unit = {
+      Description = "Set DMS wallpaper";
+      After = [ "dms.service" ];
+      PartOf = [ "dms.service" ];
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = "/run/current-system/sw/bin/dms ipc call wallpaper set ${config.home.homeDirectory}/dotfiles/wallpapers/alexander-slattery.jpg";
+    };
+    Install.WantedBy = [ "dms.service" ];
+  };
 
   home.packages = with pkgs; [
     nixd

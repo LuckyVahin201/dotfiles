@@ -22,11 +22,20 @@
   services.tumbler.enable = true;
   services.udisks2.enable = true;
 
-  environment.systemPackages = [
-    (pkgs.writeShellScriptBin "rebuild" ''
+  # NixOS config (system level)
+  security.wrappers.btop = {
+    source = "${pkgs.btop.override { cudaSupport = true; }}/bin/btop";
+    capabilities = "cap_perfmon+ep";
+    owner = "root";
+    group = "root";
+  };
+
+  environment.systemPackages = with pkgs;  [
+    (writeShellScriptBin "rebuild" ''
       sudo nixos-rebuild "''${1:-switch}" --flake /etc/nixos#hades
     '')
 
-    pkgs.ncdu
+    ncdu
+    sbctl
   ];
 }

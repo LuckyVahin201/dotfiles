@@ -272,5 +272,9 @@
       "w": 4,
       "h": 1
     }
-  ]
+  ],
+  "currentThemeName": "dynamic",
+  "currentThemeCategory": "dynamic",
+  "matugenSpec": "2025",
+  "matugenScheme": "scheme-expressive"
 }
