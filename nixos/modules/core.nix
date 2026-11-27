@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   boot.loader.systemd-boot.enable = lib.mkForce false;
@@ -15,7 +15,26 @@
   networking.hostName = "hades";
   networking.networkmanager.enable = true;
 
+  virtualisation.docker.enable = true;
+  programs.direnv.enable = true;
+  programs.direnv.nix-direnv.enable = true;
+
+  services.gnome.gnome-keyring.enable = true;
+  programs.seahorse.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
+  security.pam.services.hyprlock.enableGnomeKeyring = true;
+
   time.timeZone = "Europe/London";
+
+  services.printing.enable = true;
+  services.printing.drivers = with pkgs; [
+    hplip # its in the name - hp driver
+  ];
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
 
   i18n.defaultLocale = "en_GB.UTF-8";
   i18n.extraLocaleSettings = lib.genAttrs [
@@ -46,6 +65,6 @@
   users.users.vahin = {
     isNormalUser = true;
     description = "Vahin M";
-    extraGroups = [ "networkmanager" "wheel" "openrazer"];
+    extraGroups = [ "networkmanager" "wheel" "openrazer" "docker"];
   };
 }

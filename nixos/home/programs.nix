@@ -53,6 +53,8 @@
     gnumake
     uv
     python315
+    xh
+    posting
 
     hyprlock
     swayidle
@@ -63,5 +65,9 @@
 
     personal.packages.${pkgs.stdenv.hostPlatform.system}.helium
     spotifast.packages."${pkgs.stdenv.hostPlatform.system}".default
+
+    libreoffice
+    hunspell
+    hunspellDicts.en_GB-ise
   ];
 }

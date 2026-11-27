@@ -3,7 +3,15 @@
 {
   fonts = {
     enableDefaultPackages = true;
-    packages = [ pkgs.lmodern ];
+    packages = with pkgs; [ 
+      lmodern
+      carlito
+      caladea
+      liberation_ttf
+      corefonts
+      vista-fonts
+    ]
+    ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
   };
 
   services.displayManager.dux-greeter = {

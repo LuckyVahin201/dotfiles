@@ -16,6 +16,10 @@
   # hopefully this makes soloist work?
   programs.nix-ld.libraries = [ pkgs.libpulseaudio ];
 
+  # games? unlimited games. but no games :(
+  programs.steam.enable = true;
+  programs.steam.extraCompatPackages = [ pkgs.proton-ge-bin ];
+
   # file manager
   programs.thunar.enable = true;
   services.gvfs.enable = true;
@@ -37,5 +41,8 @@
 
     ncdu
     sbctl
+    xwayland-satellite
+    lutris
+    heroic
   ];
 }

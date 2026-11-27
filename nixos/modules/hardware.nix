@@ -17,4 +17,10 @@
   hardware.graphics.enable = true;
 
   hardware.openrazer.enable = true;
+
+  fileSystems."/mnt/games" = {
+    device = "/dev/disk/by-uuid/6e9a552e-ea75-4bb4-8a36-aa3316c8b6b1";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
 }
