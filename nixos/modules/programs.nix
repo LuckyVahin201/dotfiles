@@ -44,5 +44,7 @@
     xwayland-satellite
     lutris
     heroic
+    nixd
+    nixfmt-rfc-style
   ];
 }
