@@ -55,6 +55,8 @@
     python315
     xh
     posting
+    unrar
+    unzip
 
     hyprlock
     swayidle
@@ -64,6 +66,7 @@
     spotify
 
     personal.packages.${pkgs.stdenv.hostPlatform.system}.helium
+    personal.packages.${pkgs.stdenv.hostPlatform.system}.lightcraft
     spotifast.packages."${pkgs.stdenv.hostPlatform.system}".default
 
     libreoffice

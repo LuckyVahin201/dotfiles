@@ -25,6 +25,23 @@
   services.gvfs.enable = true;
   services.tumbler.enable = true;
   services.udisks2.enable = true;
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
+      pkgs.xdg-desktop-portal-gnome
+    ];
+    config.niri = {
+      default = [ "gnome" "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+    };
+  };
+
+  # native app image support for things that make no sense to become flakes
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
 
   # NixOS config (system level)
   security.wrappers.btop = {
